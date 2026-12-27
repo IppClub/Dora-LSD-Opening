@@ -126,7 +126,7 @@ return function(options)
   local controls=D.Node()
   root:addChild(controls)
   controls:onTapBegan(function(t)
-    if not t.first then return end
+    if not started or not t.first or controls.width <= 0 then return end
     local x=t.location.x/controls.width
     if t.location.y>controls.height*.84 then
       if x<.5 then play(0) else help=not help;updateControls() end
