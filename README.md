@@ -21,3 +21,9 @@
 ## Running the demo
 
 Open the LSD-Opening project in Dora SSR 1.10.3 revision 12 and run `init.lua`. The scene, music, HUD and shader programs are included. This snapshot uses [opening revision 4542f4e](https://atomgit.com/ippclub/LSD-Opening/commit/4542f4e820ecb5a3d2262dffd1c8b0dab67d9b2e) and [engine revision 68d7c81124](https://github.com/IppClub/Dora-SSR/commit/68d7c81124b5d38b527359149feaef51d45b8660).
+
+## Dora SSR controls
+
+Tap the center or press Space/A to pause. Side taps, arrows or D-pad change shots. Top left or R/X restarts, top right or H/Y shows help. J/K or shoulders step frames.
+
+[Play](https://dora-ssr.net/play/?game=lsd-opening) · [Dora SSR](https://github.com/IppClub/Dora-SSR) · Open `init.lua` in the project root.

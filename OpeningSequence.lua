@@ -123,15 +123,28 @@ return function(options)
     play(0)
   end
   tip.visible=false
+  local controls=D.Node()
+  root:addChild(controls)
+  controls:onTapBegan(function(t)
+    if not t.first then return end
+    local x=t.location.x/controls.width
+    if t.location.y>controls.height*.84 then
+      if x<.5 then play(0) else help=not help;updateControls() end
+    elseif x<.25 then nextShot(-1)
+    elseif x>.75 then nextShot(1)
+    else toggle() end
+  end)
+  local pad=D.Controller
   root:schedule(function(dt)
+    controls.size=D.Size(D.App.bufferSize.width/root.scaleX,D.App.bufferSize.height/root.scaleY)
     if not started then start(); return false end
-    if keys:isKeyDown("H") then help=not help;updateControls() end
-    if keys:isKeyDown("Space") then toggle() end
-    if keys:isKeyDown("Left") then nextShot(-1) end
-    if keys:isKeyDown("Right") then nextShot(1) end
-    if keys:isKeyDown("J") then seek(frame-1) end
-    if keys:isKeyDown("K") then seek(frame+1) end
-    if keys:isKeyDown("R") then play(0) end
+    if keys:isKeyDown("H") or pad:isButtonDown(0,"y") then help=not help;updateControls() end
+    if keys:isKeyDown("Space") or pad:isButtonDown(0,"a") then toggle() end
+    if keys:isKeyDown("Left") or pad:isButtonDown(0,"dpleft") then nextShot(-1) end
+    if keys:isKeyDown("Right") or pad:isButtonDown(0,"dpright") then nextShot(1) end
+    if keys:isKeyDown("J") or pad:isButtonDown(0,"leftshoulder") then seek(frame-1) end
+    if keys:isKeyDown("K") or pad:isButtonDown(0,"rightshoulder") then seek(frame+1) end
+    if keys:isKeyDown("R") or pad:isButtonDown(0,"x") then play(0) end
     local dir=(keys:isKeyPressed("D") and 1 or 0)-(keys:isKeyPressed("A") and 1 or 0)
     if dir~=0 and stage.shot(frame)~=24 then
       pause()
